@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <?!= include("Styles"); ?>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+  <div class="top-band"></div>
+
+  <!-- TTD HEADER -->
+
+
+  <!-- NAVIGATION -->
+
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">VAIKUNTA EKADASHI 2026</span>
+
+        <h1>
+          Sri Vari Seva
+          <br>
+          <em>Sevak Registration</em>
+        </h1>
+
+        <p>
+          Join the sacred service of Lord Sri Venkateswara.
+          Register for Sri Vari Seva at Himayathnagar.
+        </p>
+
+        <div class="date-chip">
+          SEVA DATE:
+          <strong id="sevaDateText">20 December 2026</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Replace with your Google Drive direct image URL -->
+  </section>
+
+  <main class="page">
+
+    <!-- REGISTRATION FORM -->
+    <section id="formSection" class="panel">
+
+      <div class="panel-head">
+        <div>
+          <span class="section-kicker">SRI VARI SEVA · HIMAYATHNAGAR</span>
+          <h2>Sevak Registration</h2>
+          <p>Enter your details carefully. Fields marked * are required.</p>
+        </div>
+
+        <div class="form-date">
+          <small>SEVA DATE</small>
+          <strong id="formDate">20 December 2026</strong>
+        </div>
+      </div>
+
+      <form id="registrationForm">
+
+        <div class="form-grid">
+
+          <label class="field full">
+            <span>Full Name <em>*</em></span>
+            <input
+              name="fullName"
+              required
+              maxlength="80"
+              autocomplete="name"
+              placeholder="Enter your full name"
+            >
+          </label>
+
+          <label class="field">
+            <span>Date of Birth <em>*</em></span>
+            <input name="dob" id="dob" type="date" required>
+          </label>
+
+          <label class="field">
+            <span>Age</span>
+            <input id="age" readonly placeholder="Auto-calculated">
+          </label>
+
+          <label class="field">
+            <span>Gender <em>*</em></span>
+            <select name="gender" required>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Blood Group</span>
+            <select name="bloodGroup">
+              <option value="">Select (optional)</option>
+              <option>A+</option>
+              <option>A-</option>
+              <option>B+</option>
+              <option>B-</option>
+              <option>AB+</option>
+              <option>AB-</option>
+              <option>O+</option>
+              <option>O-</option>
+              <option>Unknown</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Mobile Number <em>*</em></span>
+            <input
+              name="mobile"
+              required
+              inputmode="numeric"
+              maxlength="10"
+              pattern="[6-9][0-9]{9}"
+              autocomplete="tel"
+              placeholder="10-digit mobile number"
+            >
+          </label>
+
+          <label class="field">
+            <span>Alternate Mobile</span>
+            <input
+              name="alternateMobile"
+              inputmode="numeric"
+              maxlength="10"
+              pattern="[6-9][0-9]{9}"
+              placeholder="Optional"
+            >
+          </label>
+
+          <label class="field full">
+            <span>Complete Address <em>*</em></span>
+            <textarea
+              name="address"
+              rows="3"
+              required
+              autocomplete="street-address"
+              placeholder="House number, street, area"
+            ></textarea>
+          </label>
+
+          <label class="field">
+            <span>City / Town <em>*</em></span>
+            <input
+              name="city"
+              required
+              placeholder="Enter city or town"
+            >
+          </label>
+
+          <label class="field">
+            <span>PIN Code <em>*</em></span>
+            <input
+              name="pinCode"
+              required
+              inputmode="numeric"
+              maxlength="6"
+              pattern="[0-9]{6}"
+              placeholder="6-digit PIN code"
+            >
+          </label>
+
+          <label class="field full">
+            <span>Have you done Sri Vari Seva before?</span>
+            <select name="experience">
+              <option value="">Select</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+          </label>
+
+          <!-- OPTIONAL PHOTO UPLOAD -->
+          <div class="field full">
+            <span>
+              Sevak Photograph
+              <small class="optional-label">(Optional)</small>
+            </span>
+
+            <label class="photo-upload" for="SevakPhoto">
+              <div class="photo-symbol">＋</div>
+              <div>
+                <b id="photoLabel">Upload a recent photograph</b>
+                <small>JPG, PNG or WebP · Maximum 2 MB</small>
+              </div>
+
+              <input
+                id="SevakPhoto"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+              >
+            </label>
+
+            <img
+              id="photoPreview"
+              class="photo-preview hidden"
+              alt="Sevak photo preview"
+            >
+          </div>
+
+        </div>
+
+        <div class="declaration">
+          <label>
+            <input type="checkbox" name="declaration" required>
+            <span>
+              I declare that the information provided above is true and
+              correct, and I agree that the organizers may use these
+              details for Sri Vari Seva registration, identification
+              and coordination.
+            </span>
+          </label>
+        </div>
+
+        <div id="error" class="error hidden" role="alert"></div>
+
+        <button
+          id="submitBtn"
+          class="btn primary submit"
+          type="submit"
+        >
+          Register and Generate ID Card
+        </button>
+
+        <p class="note">
+          Your unique Sevak ID card and QR code will be generated
+          after successful registration.
+        </p>
+
+      </form>
+    </section>
+
+    <!-- GENERATED ID CARD -->
+    <section id="resultSection" class="panel hidden">
+
+      <div class="success">
+        <div class="tick">✓</div>
+        <div>
+          <span class="section-kicker">REGISTRATION SUCCESSFUL</span>
+          <h2>Your ID Card Is Ready!</h2>
+          <p>Your Sevak ID has been generated successfully.</p>
+        </div>
+      </div>
+
+      <div class="stage">
+
+        <article id="idCard" class="id-card">
+
+          <div class="id-top">
+
+
+            <div class="id-heading-text">
+              <b>TIRUMALA TIRUPATI DEVASTHANAMS</b>
+              <strong>SRI VARI SEVA</strong>
+              <small>HIMAYATHNAGAR</small>
+            </div>
+
+          </div>
+
+          <div class="id-event">
+            VAIKUNTA EKADASHI 2026
+          </div>
+
+          <div class="id-photo-area">
+            <img
+              id="cardPhoto"
+              class="card-photo hidden"
+              alt="Sevak photograph"
+            >
+
+            <div id="photoPlaceholder" class="photo-placeholder">
+              <span>ॐ</span>
+              <small>Sevak</small>
+            </div>
+          </div>
+
+          <div class="id-name">
+            <small>Sevak NAME</small>
+            <b id="cardName"></b>
+            <span id="cardAge"></span>
+          </div>
+
+          <div class="id-num">
+            <small>Sevak ID</small>
+            <b id="cardId"></b>
+          </div>
+
+          <div class="id-meta">
+            <div>
+              <small>SEVA DATE</small>
+              <b id="cardDate"></b>
+            </div>
+
+            <div>
+              <small>LOCATION</small>
+              <b>HIMAYATHNAGAR</b>
+            </div>
+          </div>
+
+          <div class="id-qr">
+            <div class="qr-caption">
+              <small>PLEASE DISPLAY THIS CARD DURING SEVA</small>
+              <b>OM NAMO VENKATESAYA</b>
+            </div>
+
+            <div id="qrCode"></div>
+          </div>
+
+          <div class="id-foot">
+            SRI VARI SEVA · VAIKUNTA EKADASHI 2026
+          </div>
+
+        </article>
+
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="pngBtn" type="button">
+          ↓ Download ID Card PNG
+        </button>
+
+        <button class="btn secondary" id="pdfBtn" type="button">
+          ↓ Download / Print PDF
+        </button>
+      </div>
+
+      <div id="resultError" class="error hidden" role="alert"></div>
+
+      <p class="after">
+        Keep your ID card safe and show it to the seva coordinators
+        when requested.
+      </p>
+
+      <button id="newBtn" class="link-btn" type="button">
+        Register Another Sevak
+      </button>
+
+    </section>
+
+    <footer class="site-footer">
+      Sri Vari Seva Sevak Registration · TTD Himayathnagar
+      · Vaikunta Ekadashi 2026
+      <br>
+      <small>
+        Independent Sevak registration portal.
+        Not the official TTD website.
+      </small>
+    </footer>
+
+  </main>
+
+<script>
+const CONFIG = <?!= JSON.stringify(config) ?>;
+
+let currentId = "";
+let uploadedData = "";
+let uploadedName = "";
+
+const $ = id => document.getElementById(id);
+
+/* DATE DISPLAY */
+
+function formatDate(iso) {
+  if (!iso || iso === "SET_CONFIRMED_DATE_HERE") {
+    return "Date to be announced";
+  }
+
+  const parts = iso.split("-");
+
+  if (parts.length !== 3) {
+    return "Date to be announced";
+  }
+
+  return new Date(
+    Number(parts[0]),
+    Number(parts[1]) - 1,
+    Number(parts[2])
+  ).toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+const formattedSevaDate = formatDate(CONFIG.sevaDate);
+
+$("sevaDateText").textContent = formattedSevaDate;
+$("formDate").textContent = formattedSevaDate;
+
+/* DATE OF BIRTH AND AGE */
+
+const today = new Date();
+const localToday = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, "0"),
+  String(today.getDate()).padStart(2, "0")
+].join("-");
+
+$("dob").max = localToday;
+
+$("dob").addEventListener("change", () => {
+  const value = $("dob").value;
+
+  if (!value) {
+    $("age").value = "";
+    return;
+  }
+
+  const dob = new Date(value + "T00:00:00");
+  const now = new Date();
+
+  let age = now.getFullYear() - dob.getFullYear();
+
+  if (
+    now.getMonth() < dob.getMonth() ||
+    (
+      now.getMonth() === dob.getMonth() &&
+      now.getDate() < dob.getDate()
+    )
+  ) {
+    age--;
+  }
+
+  $("age").value = age >= 0 ? age + " years" : "";
+});
+
+/* DIGITS ONLY */
+
+document.querySelectorAll(
+  'input[name="mobile"], input[name="alternateMobile"], input[name="pinCode"]'
+).forEach(element => {
+  element.addEventListener("input", () => {
+    element.value = element.value.replace(/\D/g, "");
+  });
+});
+
+/* OPTIONAL PHOTO UPLOAD */
+
+$("SevakPhoto").addEventListener("change", event => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    uploadedData = "";
+    uploadedName = "";
+    $("photoPreview").classList.add("hidden");
+    $("photoLabel").textContent = "Upload a recent photograph";
+    return;
+  }
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    showError("Please select a JPG, PNG or WebP image.");
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    showError("Photo must be 2 MB or smaller.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    uploadedData = reader.result;
+    uploadedName = file.name;
+
+    $("photoPreview").src = uploadedData;
+    $("photoPreview").classList.remove("hidden");
+    $("photoLabel").textContent = file.name;
+
+    $("error").classList.add("hidden");
+  };
+
+  reader.onerror = () => {
+    showError("Unable to read the selected photograph.");
+  };
+
+  reader.readAsDataURL(file);
+});
+
+/* ERROR DISPLAY */
+
+function showError(message, target = $("error")) {
+  target.textContent = message;
+  target.classList.remove("hidden");
+}
+
+/* BUTTON STATE */
+
+function setBusy(busy) {
+  const button = $("submitBtn");
+
+  button.disabled = busy;
+
+  button.textContent = busy
+    ? "Registering... Please wait"
+    : "Register and Generate ID Card";
+}
+
+/* FORM SUBMISSION */
+
+$("registrationForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  $("error").classList.add("hidden");
+
+  if (!event.target.checkValidity()) {
+    event.target.reportValidity();
+    return;
+  }
+
+  const data = Object.fromEntries(
+    new FormData(event.target).entries()
+  );
+
+  // Photo is optional.
+  data.photoData = uploadedData || "";
+  data.photoFileName = uploadedName || "";
+
+  // Send declaration as a Boolean.
+  data.declaration = event.target.elements.declaration.checked;
+
+  setBusy(true);
+
+  google.script.run
+    .withSuccessHandler(result => {
+      setBusy(false);
+      console.log("Server response:", result);
+
+      if (!result || result.success !== true || !result.volunteerId) {
+        showError("Volunteer ID was not returned. Please contact the organizer.");
+        return;
+      }
+
+      showCard(result);
+    })
+    .withFailureHandler(error => {
+      setBusy(false);
+      console.error("Server error:", error);
+      showError(error && error.message ? error.message : "Registration failed.");
+    })
+    .submitRegistration(data);
+});
+
+/* GENERATE ID CARD */
+
+function showCard(response) {
+
+  if (
+    !response ||
+    response.success !== true ||
+    !response.volunteerId
+  ) {
+    showError(
+      "Registration response was incomplete. Please check the server response."
+    );
+    return;
+  }
+
+  currentId = response.volunteerId;
+
+  $("cardName").textContent = response.fullName || "";
+  $("cardAge").textContent =
+    (response.age || "") + " · " + (response.gender || "");
+
+  $("cardId").textContent = response.volunteerId;
+  $("cardDate").textContent = response.sevaDate || formattedSevaDate;
+
+  // Optional photo on the ID card.
+  if (uploadedData) {
+    $("cardPhoto").src = uploadedData;
+    $("cardPhoto").classList.remove("hidden");
+    $("photoPlaceholder").classList.add("hidden");
+  } else {
+    $("cardPhoto").removeAttribute("src");
+    $("cardPhoto").classList.add("hidden");
+    $("photoPlaceholder").classList.remove("hidden");
+  }
+
+  // QR code generation with fallback.
+  $("qrCode").innerHTML = "";
+
+  try {
+    if (typeof QRCode === "function") {
+      new QRCode($("qrCode"), {
+        text: response.volunteerId,
+        width: 78,
+        height: 78,
+        colorDark: "#46206a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      $("qrCode").textContent = response.volunteerId;
+    }
+  } catch (error) {
+    $("qrCode").textContent = response.volunteerId;
+  }
+
+  $("formSection").classList.add("hidden");
+  $("resultSection").classList.remove("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+/* CREATE FULL-SIZE CARD IMAGE */
+
+async function cardCanvas() {
+
+  if (typeof html2canvas !== "function") {
+    throw new Error("Image generation library could not be loaded.");
+  }
+
+  await document.fonts.ready;
+
+  // Wait for photo and logo images before capturing.
+  const images = Array.from($("idCard").querySelectorAll("img"));
+
+  await Promise.all(
+    images.map(img => {
+      if (img.complete) return Promise.resolve();
+
+      return new Promise(resolve => {
+        img.onload = resolve;
+        img.onerror = resolve;
+      });
+    })
+  );
+
+  return html2canvas($("idCard"), {
+    scale: 3,
+    backgroundColor: "#ffffff",
+    useCORS: true,
+    logging: false,
+    width: $("idCard").offsetWidth,
+    height: $("idCard").offsetHeight,
+    windowWidth: Math.max(
+      document.documentElement.clientWidth,
+      $("idCard").offsetWidth
+    )
+  });
+}
+
+/* PNG DOWNLOAD */
+
+$("pngBtn").addEventListener("click", async () => {
+
+  $("resultError").classList.add("hidden");
+
+  try {
+    const canvas = await cardCanvas();
+
+    const link = document.createElement("a");
+
+    link.download = (currentId || "Sri-Vari-Seva-ID") + ".png";
+    link.href = canvas.toDataURL("image/png");
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+  } catch (error) {
+    showError(
+      error.message || "Could not create the ID card image.",
+      $("resultError")
+    );
+  }
+});
+
+/* PDF / PRINT */
+
+$("pdfBtn").addEventListener("click", async () => {
+
+  $("resultError").classList.add("hidden");
+
+  try {
+    const canvas = await cardCanvas();
+    const image = canvas.toDataURL("image/png");
+
+    const printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+      showError(
+        "Please allow pop-ups in your browser to print or save the PDF.",
+        $("resultError")
+      );
+      return;
+    }
+
+    const pageWidth = 86;
+    const pageHeight = 150;
+
+    printWindow.document.open();
+
+    printWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <title>${currentId}</title>
+
+        <style>
+          @page {
+            size: ${pageWidth}mm ${pageHeight}mm;
+            margin: 0;
+          }
+
+          * {
+            box-sizing: border-box;
+          }
+
+          html, body {
+            margin: 0;
+            padding: 0;
+            width: ${pageWidth}mm;
+            height: ${pageHeight}mm;
+            overflow: hidden;
+            background: white;
+          }
+
+          img {
+            display: block;
+            width: ${pageWidth}mm;
+            height: ${pageHeight}mm;
+            object-fit: fill;
+          }
+
+          @media screen {
+            body {
+              display: flex;
+              justify-content: center;
+              align-items: flex-start;
+              background: #eeeeee;
+            }
+          }
+        </style>
+      </head>
+
+      <body>
+        <img src="${image}" alt="Sevak ID Card">
+
+        <script>
+          window.onload = function() {
+            setTimeout(function() {
+              window.print();
+            }, 500);
+          };
+        <\/script>
+      </body>
+      </html>
+    `);
+
+    printWindow.document.close();
+
+  } catch (error) {
+    showError(
+      error.message || "Could not generate the PDF.",
+      $("resultError")
+    );
+  }
+});
+
+/* REGISTER ANOTHER Sevak */
+
+$("newBtn").addEventListener("click", () => {
+
+  $("registrationForm").reset();
+
+  currentId = "";
+  uploadedData = "";
+  uploadedName = "";
+
+  $("age").value = "";
+
+  $("photoPreview").removeAttribute("src");
+  $("photoPreview").classList.add("hidden");
+  $("photoLabel").textContent = "Upload a recent photograph";
+
+  $("cardPhoto").removeAttribute("src");
+  $("cardPhoto").classList.add("hidden");
+  $("photoPlaceholder").classList.remove("hidden");
+
+  $("error").classList.add("hidden");
+  $("resultError").classList.add("hidden");
+
+  $("resultSection").classList.add("hidden");
+  $("formSection").classList.remove("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+</script>
+
+</body>
+</html>
